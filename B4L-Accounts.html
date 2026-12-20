@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة حسابات العصابة | Respect RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f14;
+            --card: #131b24;
+            --input: #0e151d;
+            --line: #283544;
+            --accent: #60a5fa;
+            --gold: #fbbf24;
+            --danger: #ef4444;
+            --text: #e5edf5;
+            --muted: #9aa8b8;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #172435, var(--bg) 60%); color: var(--text); font-family: Cairo, sans-serif; }
+        button, input, select { font: inherit; }
+        .shell { width: min(1050px, calc(100% - 32px)); margin: 32px auto; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(96,165,250,.15); color: var(--accent); font-weight: 900; }
+        h1, h2, p { margin-top: 0; }
+        h1 { font-size: 24px; margin-bottom: 2px; }
+        h2 { font-size: 18px; margin-bottom: 16px; }
+        .muted { color: var(--muted); font-size: 13px; }
+        .card { padding: 22px; background: rgba(19,27,36,.96); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 45px rgba(0,0,0,.24); }
+        .login-card { max-width: 430px; margin: 12vh auto 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+        .field { margin-bottom: 14px; }
+        label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+        input, select { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--input); color: var(--text); outline: none; }
+        input:focus, select:focus { border-color: var(--accent); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 9px; background: var(--accent); color: #07111c; font-weight: 800; cursor: pointer; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-link { width: auto; min-height: 38px; background: transparent; border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+        .btn:disabled { opacity: .6; cursor: wait; }
+        .badge { display: inline-flex; padding: 4px 10px; border: 1px solid var(--gold); border-radius: 20px; color: var(--gold); font-size: 12px; }
+        .notice { margin: 14px 0 0; padding: 11px 13px; border-radius: 9px; background: rgba(96,165,250,.12); border: 1px solid rgba(96,165,250,.45); font-size: 13px; }
+        .notice.error { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.55); color: #fecaca; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-size: 13px; }
+        th { color: var(--muted); }
+        [hidden] { display: none !important; }
+        @media (max-width: 600px) {
+            .shell { width: min(100% - 20px, 1050px); margin: 18px auto; }
+            .topbar { align-items: flex-start; }
+            .topbar h1 { font-size: 19px; }
+            .card { padding: 17px; }
+            .btn-link { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+    <section id="login-screen" class="shell login-card card">
+        <div class="brand"><div class="brand-mark">RP</div><div><h1>إدارة حسابات العصابة</h1><p class="muted">دخول القيادة فقط.</p></div></div>
+        <a class="btn" style="text-decoration:none" href="/api/auth/discord">تسجيل الدخول باستخدام Discord</a>
+        <p id="login-message" class="notice" role="status" hidden></p>
+        <p id="setup-note" class="muted">بعد الدخول افتح "إدارة الحسابات" من البوابة.</p>
+    </section>
+
+    <main id="manager-screen" class="shell" hidden>
+        <header class="topbar">
+            <div class="brand"><div class="brand-mark">RP</div><div><h1>إدارة حسابات العصابة</h1><span id="admin-name" class="badge"></span></div></div>
+            <div class="brand">
+                <a class="btn btn-link" href="/">العودة للبوابة</a>
+                <button class="btn btn-link" onclick="logout()">خروج</button>
+            </div>
+        </header>
+
+        <div class="grid">
+            <section class="card">
+                <h2>إنشاء حساب عضو</h2>
+                <div class="field"><label for="new-username">اسم المستخدم (3-30 حرفاً إنجليزياً/أرقام)</label><input id="new-username" autocomplete="off"></div>
+                <div class="field"><label for="new-nickname">اللقب بالعربي (اختياري)</label><input id="new-nickname" maxlength="100" dir="auto" placeholder="مثال: أبو فلان"></div>
+                <div class="field"><label for="new-discord-user-id">معرّف مستخدم Discord (مطلوب للدخول)</label><input id="new-discord-user-id" inputmode="numeric" maxlength="20" placeholder="17–20 رقمًا"></div>
+                <div class="field"><label for="new-rank">الرتبة</label><select id="new-rank"><option>مستجد</option><option>عضو</option><option>مشرف</option><option>نائب</option><option>زعيم</option></select></div>
+                <div class="field"><label for="new-fivem">اسم FiveM</label><input id="new-fivem" maxlength="100"></div>
+                <div class="field"><label for="new-discord">اسم Discord</label><input id="new-discord" maxlength="100"></div>
+                <button id="create-button" class="btn" onclick="createMember()">إنشاء الحساب</button>
+            </section>
+
+        </div>
+
+        <section class="card" style="margin-top:18px">
+            <h2>قائمة الحسابات</h2>
+            <div class="table-wrap"><table><thead><tr><th>اسم المستخدم</th><th>اللقب</th><th>الرتبة</th><th>اسم FiveM</th><th>Discord</th><th>معرّف Discord</th></tr></thead><tbody id="members-body"></tbody></table></div>
+        </section>
+        <p id="action-message" class="notice" role="status" hidden></p>
+    </main>
+
+    <script src="portal-api.js"></script>
+    <script>
+        "use strict";
+        function escapeHtml(value) {
+            return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+            });
+        }
+        function setNotice(id, message, isError) {
+            const element = document.getElementById(id);
+            element.textContent = message;
+            element.classList.toggle("error", Boolean(isError));
+            element.hidden = false;
+        }
+        function showManager(visible) {
+            document.getElementById("login-screen").hidden = visible;
+            document.getElementById("manager-screen").hidden = !visible;
+        }
+
+        async function loadMembers() {
+            const data = await portalRequest("/api/portal");
+            const me = data.profiles.find(function (member) { return member.id === data.me; });
+            if (!me.discord_manager && !["زعيم", "نائب", "مشرف"].includes(me.rank)) throw new Error("هذه الصفحة للقيادة فقط.");
+            document.getElementById("admin-name").textContent = (me.nickname || me.username) + " — " + (me.discord_manager ? "منجر" : me.rank);
+            document.getElementById("members-body").innerHTML = data.profiles.map(function (member) {
+                return "<tr>" + [member.username, member.nickname, member.rank, member.fivem_name, member.discord_name, member.discord_user_id]
+                    .map(function (value) { return "<td>" + escapeHtml(value || "—") + "</td>"; }).join("") + "</tr>";
+            }).join("");
+            showManager(true);
+        }
+
+        async function createMember() {
+            const value = function (id) { return document.getElementById(id).value.trim(); };
+            const button = document.getElementById("create-button");
+            button.disabled = true;
+            const result = await portalAction("create_member", {
+                username: value("new-username"),
+                nickname: value("new-nickname"),
+                discord_user_id: value("new-discord-user-id"),
+                rank: value("new-rank"),
+                fivem_name: value("new-fivem"),
+                discord_name: value("new-discord")
+            });
+            button.disabled = false;
+            if (result.error) { setNotice("action-message", "تعذر إنشاء الحساب: " + result.error.message, true); return; }
+            ["new-username", "new-nickname", "new-discord-user-id", "new-fivem", "new-discord"].forEach(function (id) {
+                document.getElementById(id).value = "";
+            });
+            setNotice("action-message", "تم إنشاء الحساب. يستطيع العضو الدخول عبر Discord إذا كانت لديه الرتبة المطلوبة.", false);
+            await loadMembers();
+        }
+
+        async function logout() {
+            await portalLogout();
+            showManager(false);
+        }
+
+        window.addEventListener("unhandledrejection", function (event) {
+            console.error("Account manager operation failed:", event.reason);
+            setNotice("action-message", "تعذر إكمال العملية: " + event.reason.message, true);
+        });
+        loadMembers().catch(function (error) {
+            if (error.code !== "login_required") setNotice("login-message", error.message, true);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة إدارة العصابة | Respect RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0e13;
+            --bg-card: #141a22;
+            --bg-input: #0e141b;
+            --primary: #f0645a;
+            --primary-hover: #d94f48;
+            --gold: #e7b65a;
+            --danger: #ef4444;
+            --success: #2fbf83;
+            --text-main: #f4f5f7;
+            --text-muted: #9ba6b2;
+            --border: #28323d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(ellipse at 10% 0%, rgba(240, 100, 90, 0.08), transparent 34%),
+                radial-gradient(ellipse at 100% 30%, rgba(231, 182, 90, 0.045), transparent 30%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-screen {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(240, 100, 90, 0.13), transparent 34%),
+                linear-gradient(145deg, #0b0e13, #111821 55%, #0b0e13);
+            padding: clamp(16px, 4vw, 48px);
+        }
+
+        .login-layout {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr);
+            gap: 18px;
+            width: min(1200px, 100%);
+            direction: ltr;
+        }
+
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 470px;
+            background: rgba(20, 26, 34, 0.96);
+            padding: clamp(26px, 4vw, 44px);
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            width: 100%;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+            text-align: right;
+            direction: rtl;
+            backdrop-filter: blur(14px);
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .login-mark {
+            display: grid;
+            place-items: center;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #ff796c, #df4d48);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 24px rgba(240, 100, 90, 0.22);
+        }
+
+        .login-kicker {
+            margin: 0 0 4px !important;
+            color: var(--primary) !important;
+            font-size: 11px !important;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .login-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 470px;
+            overflow: hidden;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            background:
+                linear-gradient(180deg, rgba(9, 12, 16, 0.18), rgba(9, 12, 16, 0.84)),
+                url("./1500x500.jpg") center / cover no-repeat;
+            direction: rtl;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-hero-tag {
+            align-self: flex-start;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            background: rgba(8, 11, 15, 0.56);
+            color: #f5f5f5;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .login-hero-copy {
+            max-width: 500px;
+            padding: 20px;
+            border-right: 3px solid var(--primary);
+            background: linear-gradient(90deg, transparent, rgba(8, 11, 15, 0.66));
+        }
+
+        .login-hero-copy h2 {
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 900;
+        }
+
+        .login-hero-copy p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .login-box h1 {
+            color: var(--text-main);
+            font-size: 29px;
+            line-height: 1.3;
+        }
+
+        .login-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .login-box .login-description {
+            margin-bottom: 24px;
+        }
+
+        .login-box .demo-note {
+            margin: 14px 0 0;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .login-box input {
+            min-height: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(240, 100, 90, 0.13);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-discord { background: #5865f2; color: white; margin-top: 10px; }
+        .btn-discord:hover { background: #4752c4; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; width: auto; }
+
+        /* واجهة النظام الرئيسية */
+        #app-screen {
+            display: none;
+            flex: 1;
+        }
+
+        header {
+            background: rgba(20, 26, 34, 0.94);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand h2 { color: var(--primary); font-size: 22px; }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge-admin { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-member { background: rgba(139, 92, 246, 0.2); color: var(--primary); border: 1px solid var(--primary); }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            background: var(--bg-dark);
+            padding: 10px 30px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(23, 30, 39, 0.98), rgba(18, 23, 31, 0.98));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #3a4653;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* العداد والحضور */
+        .timer-display {
+            font-size: 42px;
+            font-weight: 900;
+            text-align: center;
+            font-family: monospace;
+            color: var(--success);
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        .status-box {
+            background: var(--bg-input);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            background: var(--bg-input);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stat-val { font-size: 24px; font-weight: 900; color: var(--gold); }
+        .stat-lbl { font-size: 13px; color: var(--text-muted); }
+
+        /* الجداول والقوائم */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th { color: var(--text-muted); font-weight: 600; }
+
+        .online-dot {
+            height: 10px;
+            width: 10px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 6px;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .offline-dot {
+            height: 10px;
+            width: 10px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        /* الإعلانات والمحادثات */
+        .announcement-item {
+            background: var(--bg-input);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-right: 4px solid var(--gold);
+        }
+
+        .announcement-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            background: var(--bg-input);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 10px;
+            max-width: 80%;
+            font-size: 14px;
+        }
+
+        .msg-sent {
+            background: var(--primary);
+            align-self: flex-start;
+        }
+
+        .msg-received {
+            background: #2d2d3d;
+            align-self: flex-end;
+        }
+
+        .msg-sender { font-size: 11px; opacity: 0.8; margin-bottom: 3px; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .alert-banner {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+            background: linear-gradient(115deg, rgba(240, 100, 90, 0.1), rgba(20, 26, 34, 0.98) 50%);
+        }
+
+        .profile-card-copy {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .profile-card-kicker {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .profile-card-copy h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .profile-card-copy p:last-child {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .member-avatar {
+            display: block;
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border: 2px solid rgba(231, 182, 90, 0.7);
+            border-radius: 50%;
+            background: var(--bg-input);
+        }
+
+        .member-avatar.avatar-large {
+            width: 76px;
+            height: 76px;
+        }
+
+        .member-avatar.avatar-small {
+            width: 34px;
+            height: 34px;
+        }
+
+        .avatar-placeholder {
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: linear-gradient(145deg, #f0645a, #9e3f45);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        .avatar-placeholder.avatar-large {
+            font-size: 28px;
+        }
+
+        .avatar-placeholder.avatar-small {
+            font-size: 14px;
+        }
+
+        .profile-photo-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+            min-width: 175px;
+        }
+
+        .profile-photo-status {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .member-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 150px;
+        }
+
+        @media (max-width: 700px) {
+            .profile-card {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .profile-photo-actions {
+                width: 100%;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <div id="login-screen">
+        <div class="login-layout">
+            <section class="login-box">
+                <div class="login-brand">
+                    <div class="login-mark" aria-hidden="true">B4L</div>
+                    <div>
+                        <p class="login-kicker">Member access</p>
+                        <h1>تسجيل الدخول</h1>
+                    </div>
+                </div>
+                <p class="login-description">سجّل الدخول عبر Discord ووافق على الربط فقط. يجب أن يربط المشرف حساب Discord بملف العضو الموجود مسبقًا في البوابة.</p>
+                <button class="btn btn-discord" onclick="loginWithDiscord()">تسجيل الدخول باستخدام Discord</button>
+                <p id="login-error" class="alert-banner" role="alert" hidden></p>
+                <p id="backend-status" class="demo-note">يعمل الموقع على جهازك.</p>
+            </section>
+            <section class="login-hero" aria-label="بوابة أعضاء B4L">
+                <span class="login-hero-tag">B4L / RESPECT ROLEPLAY</span>
+                <div class="login-hero-copy">
+                    <h2>بوابة أعضاء B4L</h2>
+                    <p>تابع حضورك ونقاطك، واطّلع على إعلانات الفريق في مكان واحد.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="rules-gate" class="gate-screen" style="display:none">
+        <section class="gate-card">
+            <h1>قوانين العصابة</h1>
+            <p class="muted">يرجى قراءة القوانين والموافقة عليها للمتابعة إلى البوابة.</p>
+            <div id="gate-rules" class="rules-list"></div>
+            <button class="btn btn-primary" onclick="acceptRules()">أوافق على القوانين / الانتقال للبوابة</button>
+        </section>
+    </div>
+
+    <main id="app-screen">
+        <header>
+            <div class="brand"><h2>بوابة العصابة</h2><span id="user-badge" class="badge badge-member"></span></div>
+            <div class="header-actions"><span id="welcome-user"></span><a id="accounts-manager-link" class="btn btn-sm btn-gold" href="B4L-Accounts.html" hidden>إدارة الحسابات</a><button class="btn btn-sm btn-danger" onclick="logout()">تسجيل الخروج</button></div>
+        </header>
+        <div id="emergency-banner" class="emergency-banner" role="alert" aria-live="assertive" hidden>
+            <strong>استدعاء طارئ</strong><span id="emergency-message"></span><button class="btn btn-sm btn-danger" onclick="dismissEmergency()">إخفاء</button>
+        </div>
+        <nav class="nav-tabs" aria-label="أقسام البوابة">
+            <button class="tab-btn active" data-tab="attendance" onclick="showTab('attendance', this)">تسجيل الحضور</button>
+            <button class="tab-btn" data-tab="rules" onclick="showTab('rules', this)">قوانين العصابة</button>
+            <button class="tab-btn" data-tab="roster" onclick="showTab('roster', this)">الأعضاء</button>
+            <button class="tab-btn" data-tab="messages" onclick="showTab('messages', this)">الإعلانات والرسائل</button>
+            <button id="admin-tab-button" class="tab-btn" data-tab="admin" onclick="showTab('admin', this)" hidden>لوحة القيادة</button>
+        </nav>
+        <p id="sync-warning" class="alert-banner" role="status" hidden></p>
+
+        <div class="container">
+            <section id="tab-attendance" class="tab-content active">
+                <article class="card profile-card" aria-label="ملفي الشخصي">
+                    <div id="self-avatar" aria-hidden="true"></div>
+                    <div class="profile-card-copy">
+                        <p class="profile-card-kicker">ملفي الشخصي</p>
+                        <h3 id="profile-display-name"></h3>
+                        <span id="profile-display-rank" class="badge badge-member"></span>
+                        <p>تظهر صورتك للأعضاء المسجلين في البوابة. JPG أو PNG أو WebP، بحد أقصى 2 MB.</p>
+                    </div>
+                    <div class="profile-photo-actions">
+                        <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(this.files[0])">
+                        <button id="avatar-upload-button" class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('avatar-file').click()">رفع / تغيير الصورة</button>
+                        <span id="avatar-status" class="profile-photo-status" role="status">لا توجد صورة مضافة.</span>
+                    </div>
+                </article>
+                <div class="grid">
+                    <article class="card">
+                        <h3 class="card-title">تسجيل الدخول والتواجد</h3>
+                        <div id="attendance-status" class="status-box"></div>
+                        <div id="active-session" hidden>
+                            <p id="session-description"></p>
+                            <div id="timer" class="timer-display">00:00:00</div>
+                            <p id="session-deadline" class="muted"></p>
+                            <div id="scenario-note-group" class="form-group" hidden>
+                                <label for="scenario-note">تفاصيل السيناريو واسم القائد المسؤول</label>
+                                <textarea id="scenario-note" rows="3" placeholder="اكتب موجزاً عن السيناريو واسم القائد"></textarea>
+                            </div>
+                            <button class="btn btn-danger" onclick="checkOut()">تسجيل خروج</button>
+                        </div>
+                        <div id="start-session">
+                            <div class="form-group"><label for="session-mode">نوع التواجد</label>
+                                <select id="session-mode" onchange="toggleDuration()"><option value="normal">الوضع العادي</option><option value="scenario">وضع سيناريو (وقت غير متوقع)</option></select>
+                            </div>
+                            <div id="duration-group" class="form-group"><label for="expected-hours">المدة المتوقعة (تضاف ساعة احتياطية تلقائياً)</label>
+                                <select id="expected-hours"><option value="1">ساعة واحدة</option><option value="2">ساعتان</option><option value="3">3 ساعات</option></select>
+                            </div>
+                            <button class="btn btn-success" onclick="checkIn()">تسجيل دخول للسيرفر</button>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <h3 class="card-title">رصيدك وإحصاءاتك</h3>
+                        <div class="stats-row"><div><div id="my-points" class="stat-val">0.00</div><div class="stat-lbl">النقاط</div></div><div><div id="my-hours" class="stat-val">0.00</div><div class="stat-lbl">الساعات</div></div><div><div id="my-strikes" class="stat-val">0/3</div><div class="stat-lbl">الإنذارات</div></div></div>
+                        <h4>آخر جلساتك</h4><div id="my-history"></div>
+                    </article>
+                    <article class="card">
+                        <h3 class="card-title">أكثر 3 أعضاء تواجداً ونشاطاً</h3>
+                        <ol id="top-three" class="top-three"></ol>
+                    </article>
+                </div>
+            </section>
+            <section id="tab-rules" class="tab-content"><article class="card"><h3 class="card-title">قوانين العصابة</h3><div id="rules-content" class="rules-list"></div></article></section>
+            <section id="tab-roster" class="tab-content">
+                <article class="card"><h3 class="card-title">أعضاء العصابة وحالتهم</h3><div class="table-wrap">
+                    <table><thead><tr><th>الحالة</th><th>الاسم / اللقب</th><th>الرتبة</th><th>اسم FiveM</th><th>Discord</th><th>النقاط</th><th>الساعات</th><th>الإنذارات</th></tr></thead><tbody id="roster-body"></tbody></table>
+                </div></article>
+            </section>
+            <section id="tab-messages" class="tab-content">
+                <div class="grid">
+                    <article class="card"><h3 class="card-title">الإعلانات الإدارية</h3><div id="announcements"></div>
+                        <div id="announcement-form" hidden><div class="form-group"><label for="announcement-text">نص الإعلان</label><textarea id="announcement-text" rows="3"></textarea></div><button class="btn btn-primary" onclick="postAnnouncement()">نشر الإعلان</button></div>
+                    </article>
+                    <article class="card"><h3 class="card-title">رسائل الأعضاء</h3><div id="chat-box" class="chat-box" aria-live="polite"></div>
+                        <div class="form-group"><label for="chat-recipient">إرسال إلى</label><select id="chat-recipient"></select></div>
+                        <div class="form-group"><label for="chat-text">رسالة إلى الأعضاء</label><textarea id="chat-text" rows="2"></textarea></div><button class="btn btn-primary" onclick="sendMessage()">إرسال الرسالة</button>
+                    </article>
+                </div>
+            </section>
+            <section id="tab-admin" class="tab-content">
+                <div class="grid">
+                    <article class="card"><h3 class="card-title">إنشاء حساب عضو</h3>
+                        <div class="form-group"><label for="new-username">اسم المستخدم</label><input id="new-username" autocomplete="off"></div>
+                        <div class="form-group"><label for="new-nickname">اللقب بالعربي (اختياري)</label><input id="new-nickname" maxlength="100" dir="auto" placeholder="مثال: أبو فلان"></div>
+                        <div class="form-group"><label for="new-discord-user-id">معرّف مستخدم Discord (مطلوب للدخول)</label><input id="new-discord-user-id" inputmode="numeric" maxlength="20" placeholder="17–20 رقمًا"></div>
+                        <div class="form-group"><label for="new-rank">الرتبة</label><select id="new-rank"><option>مستجد</option><option>عضو</option><option>مشرف</option><option>نائب</option><option>زعيم</option></select></div>
+                        <div class="form-group"><label for="new-fivem">اسم FiveM</label><input id="new-fivem"></div>
+                        <div class="form-group"><label for="new-discord">اسم Discord</label><input id="new-discord"></div><button class="btn btn-primary" onclick="createMember()">إنشاء الحساب</button>
+                    </article>
+                    <article class="card"><h3 class="card-title">تعديل ملف عضو / الرتبة</h3>
+                        <div class="form-group"><label for="edit-member">العضو</label><select id="edit-member" onchange="loadMemberEditor()"></select></div>
+                        <div class="form-group"><label for="edit-rank">الرتبة</label><select id="edit-rank"><option>زعيم</option><option>نائب</option><option>مشرف</option><option>عضو</option><option>مستجد</option></select></div>
+                        <div class="form-group"><label for="edit-nickname">اللقب بالعربي</label><input id="edit-nickname" maxlength="100" dir="auto"></div>
+                        <div class="form-group"><label for="edit-fivem">اسم FiveM</label><input id="edit-fivem"></div>
+                        <div class="form-group"><label for="edit-discord">اسم Discord</label><input id="edit-discord"></div>
+                        <div class="form-group"><label for="edit-discord-user-id">معرّف مستخدم Discord (فعّل وضع المطوّر وانسخ المعرّف)</label><input id="edit-discord-user-id" inputmode="numeric" maxlength="20" placeholder="17–20 رقمًا"></div>
+                        <button class="btn btn-primary" onclick="updateMember()">حفظ الملف</button>
+                    </article>
+                    <article class="card"><h3 class="card-title">تعديل النقاط</h3>
+                        <div class="form-group"><label for="points-member">العضو</label><select id="points-member"></select></div>
+                        <div class="form-group"><label for="points-change">تعديل النقاط (+/−)</label><input id="points-change" type="number" step="0.01" value="0"></div>
+                        <div class="form-group"><label for="minutes-change">تعديل الوقت بالدقائق (+/−)</label><input id="minutes-change" type="number" step="1" value="0"></div>
+                        <div class="form-group"><label for="strikes-change">تعديل الإنذارات (+/−)</label><input id="strikes-change" type="number" step="1" value="0"></div>
+                        <div class="form-group"><label for="points-reason">السبب (إلزامي)</label><input id="points-reason"></div>
+                        <div class="form-group"><label for="points-discord-id">معرّف Discord للمنشن (اختياري، أدخل الأرقام فقط)</label><input id="points-discord-id" type="text" inputmode="numeric" maxlength="20"></div>
+                        <button class="btn btn-gold" onclick="adjustPoints()">حفظ العقوبة / التعديل</button>
+                    </article>
+                    <article class="card"><h3 class="card-title">إدارة القوانين والريستارت</h3>
+                        <div class="form-group"><label for="rules-editor">القوانين (كل بند في سطر مستقل)</label><textarea id="rules-editor" rows="8"></textarea></div><button class="btn btn-primary" onclick="saveRules()">حفظ القوانين</button>
+                        <div class="form-group" style="margin-top:20px"><label for="restart-times">أوقات ريستارت السيرفر (HH:MM، افصل بينها بفواصل)</label><input id="restart-times" placeholder="06:00, 12:00, 18:00"></div>
+                        <button class="btn btn-primary" onclick="saveRestartTimes()">حفظ أوقات الريستارت</button><p id="restart-info" class="muted"></p>
+                    </article>
+                    <article class="card"><h3 class="card-title">سجل الجلسات والتدقيق</h3><div class="table-wrap"><table><thead><tr><th>العضو</th><th>النوع</th><th>المدة</th><th>الحالة</th><th>النقاط</th><th>ملاحظة السيناريو</th></tr></thead><tbody id="audit-body"></tbody></table></div></article>
+                    <article id="emergency-tab-card" class="card emergency-card"><h3 class="card-title">استدعاء طوارئ / فزعة</h3>
+                        <p class="muted">يرسل تنبيهاً فورياً لجميع الأعضاء المتصلين، وينشر @everyone عبر Discord Webhook الخادمي.</p>
+                        <div class="form-group"><label for="emergency-text">رسالة الاستدعاء</label><textarea id="emergency-text" rows="3" maxlength="1500" placeholder="نحتاجكم داخل الروم والسيرفر حالياً..."></textarea></div>
+                        <button class="btn btn-danger" onclick="sendEmergencyAlert()">إعلان حالة طوارئ / استدعاء للسيرفر</button>
+                    </article>
+                </div>
+            </section>
+            <p class="demo-note">الحسابات والبيانات محفوظة على هذا الجهاز.</p>
+        </div>
+    </main>
+
+    <div id="afk-modal" class="modal-backdrop" hidden>
+        <section class="gate-card afk-card" role="dialog" aria-modal="true" aria-labelledby="afk-title">
+            <h2 id="afk-title">تأكيد استمرار التواجد</h2>
+            <p>اكتب العبارة التالية يدوياً خلال المهلة لإبقاء جلستك ونقاطها:</p>
+            <strong class="afk-phrase">انا لسه موجود</strong>
+            <p id="afk-countdown" class="afk-countdown"></p>
+            <div class="form-group"><label for="afk-input">اكتب العبارة هنا (اللصق غير مسموح)</label><input id="afk-input" autocomplete="off" spellcheck="false"></div>
+            <button class="btn btn-primary" onclick="confirmAFK()">تأكيد وجودي</button>
+        </section>
+    </div>
+
+    <style>
+        .gate-screen { min-height: 100vh; padding: 24px; align-items: center; justify-content: center; background: radial-gradient(circle at top, #1a232e, var(--bg-dark)); }
+        .gate-card { width: 100%; max-width: 760px; padding: 30px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; }
+        .gate-card h1 { color: var(--primary); margin-bottom: 10px; }
+        .gate-card .btn { margin-top: 20px; }
+        .rules-list { line-height: 1.9; white-space: pre-line; }
+        .rules-list ol { padding-right: 24px; }
+        .rules-list li { margin-bottom: 8px; }
+        .muted, .demo-note { color: var(--text-muted); font-size: 13px; margin-top: 10px; }
+        .login-box .demo-note { text-align: right; }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .table-wrap { overflow-x: auto; }
+        .history-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .empty-state { color: var(--text-muted); padding: 12px 0; }
+        .top-three { padding-right: 22px; }
+        .top-three li { padding: 12px 8px; border-bottom: 1px solid var(--border); }
+        .top-three strong { color: var(--gold); }
+        .emergency-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; color: white; background: #991b1b; border-block: 1px solid #ef4444; animation: emergency-pulse 1.2s ease-in-out infinite alternate; }
+        .emergency-banner[hidden] { display: none; }
+        .emergency-banner strong { white-space: nowrap; }
+        .emergency-banner span { flex: 1; }
+        .emergency-card { border-color: var(--danger); }
+        .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.82); }
+        .modal-backdrop[hidden] { display: none; }
+        .afk-card { border-color: var(--gold); box-shadow: 0 0 30px rgba(245,158,11,.2); }
+        .afk-phrase { display: block; margin: 16px 0; color: var(--gold); font-size: 22px; text-align: center; }
+        .afk-countdown { color: #fca5a5; font-weight: 700; }
+        .strike-count { color: var(--danger); font-weight: 700; }
+        @keyframes emergency-pulse { from { background-color: #7f1d1d; } to { background-color: #b91c1c; } }
+        [hidden] { display: none !important; }
+        @media (max-width: 860px) {
+            .login-layout { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+            .login-hero { min-height: 250px; order: -1; }
+            .login-box { min-height: 0; }
+        }
+        @media (max-width: 600px) {
+            #login-screen { padding: 12px; }
+            .login-layout { gap: 12px; }
+            .login-hero { min-height: 210px; padding: 18px; border-radius: 16px; }
+            .login-hero-copy { padding: 12px; }
+            .login-box { padding: 24px 20px; border-radius: 16px; }
+            header { padding: 15px; }
+            .nav-tabs { padding: 10px 15px; }
+            .timer-display { font-size: 34px; }
+            .gate-card { padding: 22px; }
+            .grid { grid-template-columns: minmax(0, 1fr); }
+            .emergency-banner { flex-wrap: wrap; padding: 12px 15px; }
+        }
+    </style>
+
+    <script type="text/plain" id="legacy-local-demo">
+        "use strict";
+        const STORAGE_KEY = "respectGangPortal.v1";
+        const DEFAULT_RULES = [
+            "احترام جميع أعضاء العصابة والالتزام بتوجيهات القيادة.",
+            "الالتزام بقواعد لعب الأدوار (RP) وقوانين سيرفر Respect RP.",
+            "يُمنع استغلال الثغرات أو استخدام معلومات من خارج سياق الشخصية.",
+            "يجب تسجيل الخروج عند مغادرة السيرفر لتسجيل الوقت والنقاط بشكل صحيح.",
+            "تُراجع المخالفات من القيادة وتُطبق العقوبات بحسب شدتها."
+        ];
+        const RANK_ORDER = ["زعيم", "نائب", "مشرف", "عضو", "مستجد"];
+        const DEMO_STATE = {
+            users: [
+                { username: "admin", password: "123", rank: "زعيم", fivem: "Respect Leader", discord: "admin#0001", points: 0, minutes: 0, session: null },
+                { username: "member", password: "123", rank: "عضو", fivem: "Respect Member", discord: "member#0001", points: 0, minutes: 0, session: null }
+            ],
+            rules: DEFAULT_RULES, restartTimes: [], announcements: [], messages: [], history: []
+        };
+        let state = loadState();
+        let currentUser = null;
+        let hasAcceptedRules = false;
+        let timerHandle = null;
+
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return JSON.parse(JSON.stringify(DEMO_STATE));
+            try {
+                const parsed = JSON.parse(saved);
+                if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.history)) throw new Error("Invalid saved portal data");
+                return Object.assign(JSON.parse(JSON.stringify(DEMO_STATE)), parsed);
+            } catch (error) {
+                console.error("تعذر قراءة بيانات البوابة المحفوظة:", error);
+                return JSON.parse(JSON.stringify(DEMO_STATE));
+            }
+        }
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, function (char) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+            });
+        }
+        function acceptRules() {
+            document.getElementById("app-screen").style.display = "block";
+            document.getElementById("welcome-user").textContent = currentUser.username;
+            const admin = isLeadership(currentUser);
+            const badge = document.getElementById("user-badge");
+            badge.textContent = currentUser.rank;
+            badge.className = "badge " + (admin ? "badge-admin" : "badge-member");
+            document.getElementById("admin-tab-button").hidden = !admin;
+            document.getElementById("announcement-form").hidden = !admin;
+            document.getElementById("rules-gate").style.display = "none";
+            showTab("attendance", document.querySelector('[data-tab="attendance"]'));
+            renderAll();
+            startTicker();
+        }
+        function logout() {
+            if (timerHandle) clearInterval(timerHandle);
+            timerHandle = null; currentUser = null;
+            document.getElementById("app-screen").style.display = "none";
+            document.getElementById("rules-gate").style.display = "none";
+            document.getElementById("login-screen").style.display = "grid";
+        }
+        function isLeadership(user) {
+            return Boolean(user && (user.discord_manager || ["زعيم", "نائب", "مشرف"].indexOf(user.rank) !== -1));
+        }
+        function requireLeadership() {
+            if (isLeadership(currentUser)) return true;
+            alert("هذه الميزة متاحة للقيادة فقط."); return false;
+        }
+        function showTab(name, button) {
+            if (name === "admin" && !isLeadership(currentUser)) return;
+            document.querySelectorAll(".tab-content").forEach(function (section) { section.classList.remove("active"); });
+            document.querySelectorAll(".tab-btn").forEach(function (tab) { tab.classList.remove("active"); });
+            document.getElementById("tab-" + name).classList.add("active");
+            if (button) button.classList.add("active");
+            renderAll();
+        }
+        function renderRules() {
+            const items = state.rules.map(function (rule) { return "<li>" + escapeHtml(rule) + "</li>"; }).join("");
+            document.getElementById("gate-rules").innerHTML = "<ol>" + items + "</ol>";
+            const target = document.getElementById("rules-content");
+            if (target) target.innerHTML = "<ol>" + items + "</ol>";
+        }
+        function toggleDuration() { document.getElementById("duration-group").hidden = document.getElementById("session-mode").value === "scenario"; }
+        function checkIn() {
+            if (!currentUser || currentUser.session) return;
+            const mode = document.getElementById("session-mode").value;
+            const now = Date.now();
+            const expectedHours = mode === "normal" ? Number(document.getElementById("expected-hours").value) : null;
+            currentUser.session = { mode: mode, startedAt: now, deadline: now + (mode === "normal" ? (expectedHours + 1) * 3600000 : 6 * 3600000), expectedHours: expectedHours };
+            saveState(); renderAll();
+        }
+        function checkOut(reason) {
+            if (!currentUser || !currentUser.session) return;
+            const session = currentUser.session;
+            if (reason !== "ريستارت السيرفر" && Date.now() >= session.deadline) reason = "نسيان تسجيل الخروج";
+            const now = Math.min(Date.now(), session.deadline);
+            const elapsedMinutes = Math.max(0, Math.floor((now - session.startedAt) / 60000));
+            const automatic = reason === "نسيان تسجيل الخروج" || reason === "ريستارت السيرفر";
+            const scenarioNote = session.mode === "scenario" && !automatic ? document.getElementById("scenario-note").value.trim() : "";
+            if (session.mode === "scenario" && !automatic && !scenarioNote) { alert("يرجى كتابة تفاصيل السيناريو واسم القائد المسؤول قبل تسجيل الخروج."); return; }
+            let points = 0;
+            if (reason === "ريستارت السيرفر") points = elapsedMinutes / 60;
+            else if (!automatic) points = elapsedMinutes / 60 + (session.mode === "scenario" ? 5 : 0);
+            currentUser.minutes += elapsedMinutes;
+            currentUser.points = Math.max(0, currentUser.points + points);
+            state.history.unshift({ username: currentUser.username, mode: session.mode, startedAt: session.startedAt, endedAt: now, minutes: elapsedMinutes, points: points, status: reason || "تسجيل خروج يدوي", note: scenarioNote });
+            currentUser.session = null; saveState(); renderAll();
+            if (!automatic) alert("تم تسجيل خروجك. أضيفت " + points.toFixed(2) + " نقطة إلى رصيدك. شكراً لتواجدك!");
+        }
+        function runRestartCheck() {
+            if (!state.restartTimes.length) return;
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+            const key = now.toISOString().slice(0, 10) + " " + time;
+            if (state.lastRestartKey === key || state.restartTimes.indexOf(time) === -1) return;
+            state.lastRestartKey = key;
+            state.users.filter(function (user) { return user.session; }).forEach(function (user) {
+                const activeUser = currentUser;
+                currentUser = user;
+                checkOut(Date.now() >= user.session.deadline ? "نسيان تسجيل الخروج" : "ريستارت السيرفر");
+                currentUser = activeUser;
+            });
+            saveState();
+            if (currentUser) alert("تم إغلاق الجلسات واحتساب الوقت حتى ريستارت السيرفر.");
+        }
+        function startTicker() {
+            if (timerHandle) clearInterval(timerHandle);
+            timerHandle = setInterval(function () {
+                runRestartCheck();
+                state.users.forEach(function (user) {
+                    if (user.session && Date.now() >= user.session.deadline) {
+                        const activeUser = currentUser; currentUser = user; checkOut("نسيان تسجيل الخروج"); currentUser = activeUser;
+                    }
+                });
+                renderAll();
+            }, 1000);
+        }
+        function formatDuration(minutes) {
+            const secondsTotal = Math.max(0, Math.floor(minutes * 60));
+            const values = [Math.floor(secondsTotal / 3600), Math.floor((secondsTotal % 3600) / 60), secondsTotal % 60];
+            return values.map(function (value) { return String(value).padStart(2, "0"); }).join(":");
+        }
+        function renderAttendance() {
+            const session = currentUser.session;
+            document.getElementById("start-session").hidden = Boolean(session);
+            document.getElementById("active-session").hidden = !session;
+            document.getElementById("attendance-status").textContent = session ? "أنت مسجل حضورياً الآن." : "لا توجد جلسة نشطة. سجّل دخولك عند دخول السيرفر.";
+            document.getElementById("my-points").textContent = currentUser.points.toFixed(2);
+            document.getElementById("my-hours").textContent = (currentUser.minutes / 60).toFixed(2);
+            if (session) {
+                document.getElementById("session-description").textContent = session.mode === "normal" ? "وضع عادي: مدة متوقعة " + session.expectedHours + " ساعة + ساعة احتياطية." : "وضع سيناريو: الحد الأقصى للجلسة 6 ساعات.";
+                document.getElementById("timer").textContent = formatDuration(Math.max(0, Date.now() - session.startedAt) / 60000);
+                document.getElementById("session-deadline").textContent = "الوقت المتبقي قبل الإغلاق التلقائي: " + formatDuration(Math.max(0, session.deadline - Date.now()) / 60000);
+                document.getElementById("scenario-note-group").hidden = session.mode !== "scenario";
+            }
+            const recent = state.history.filter(function (entry) { return entry.username === currentUser.username; }).slice(0, 5);
+            document.getElementById("my-history").innerHTML = recent.length ? recent.map(function (entry) {
+                return '<div class="history-item">' + escapeHtml(entry.status) + " — " + formatDuration(entry.minutes) + " — " + Number(entry.points).toFixed(2) + " نقطة</div>";
+            }).join("") : '<p class="empty-state">لا توجد جلسات مسجلة بعد.</p>';
+        }
+        function renderRoster() {
+            const sorted = state.users.slice().sort(function (a, b) { return RANK_ORDER.indexOf(a.rank) - RANK_ORDER.indexOf(b.rank); });
+            document.getElementById("roster-body").innerHTML = sorted.map(function (user) {
+                const online = Boolean(user.session);
+                return "<tr><td><span class='" + (online ? "online-dot" : "offline-dot") + "'></span>" + (online ? "داخل السيرفر" : "غير متصل") + "</td><td>" + escapeHtml(user.username) + "</td><td>" + escapeHtml(user.rank) + "</td><td>" + escapeHtml(user.fivem || "—") + "</td><td>" + escapeHtml(user.discord || "—") + "</td><td>" + Number(user.points).toFixed(2) + "</td><td>" + (user.minutes / 60).toFixed(2) + "</td></tr>";
+            }).join("");
+        }
+        function renderMessages() {
+            document.getElementById("announcements").innerHTML = state.announcements.length ? state.announcements.map(function (item) {
+                return '<div class="announcement-item">' + escapeHtml(item.text) + '<div class="announcement-meta">' + escapeHtml(item.by) + " — " + new Date(item.at).toLocaleString("ar") + "</div></div>";
+            }).join("") : '<p class="empty-state">لا توجد إعلانات حالياً.</p>';
+            const recipient = document.getElementById("chat-recipient");
+            const selectedRecipient = recipient.value;
+            recipient.innerHTML = '<option value="all">جميع الأعضاء</option>' + state.users.filter(function (user) {
+                return user.username !== currentUser.username;
+            }).map(function (user) {
+                return '<option value="' + escapeHtml(user.username) + '">' + escapeHtml(user.username) + "</option>";
+            }).join("");
+            if (state.users.some(function (user) { return user.username === selectedRecipient; })) recipient.value = selectedRecipient;
+            const visibleMessages = state.messages.filter(function (item) {
+                return !item.to || item.to === "all" || item.by === currentUser.username || item.to === currentUser.username;
+            }).slice(-100);
+            document.getElementById("chat-box").innerHTML = visibleMessages.map(function (item) {
+                const recipientLabel = item.to && item.to !== "all" ? " إلى " + escapeHtml(item.to) : " إلى الجميع";
+                return '<div class="msg msg-received"><div class="msg-sender">' + escapeHtml(item.by) + recipientLabel + " — " + new Date(item.at).toLocaleTimeString("ar") + "</div>" + escapeHtml(item.text) + "</div>";
+            }).join("") || '<p class="empty-state">ابدأ محادثة الأعضاء برسالة جديدة.</p>';
+            const chat = document.getElementById("chat-box"); chat.scrollTop = chat.scrollHeight;
+        }
+        function renderAdmin() {
+            if (!isLeadership(currentUser)) return;
+            document.getElementById("points-member").innerHTML = state.users.map(function (user) { return '<option value="' + escapeHtml(user.username) + '">' + escapeHtml(user.username) + "</option>"; }).join("");
+            document.getElementById("rules-editor").value = state.rules.join("\n");
+            document.getElementById("restart-times").value = state.restartTimes.join(", ");
+            document.getElementById("restart-info").textContent = state.restartTimes.length ? "الأوقات المحلية المحددة: " + state.restartTimes.join("، ") : "لم يتم تحديد أوقات ريستارت.";
+            document.getElementById("audit-body").innerHTML = state.history.map(function (entry) {
+                return "<tr><td>" + escapeHtml(entry.username) + "</td><td>" + (entry.mode === "scenario" ? "سيناريو" : "عادي") + "</td><td>" + formatDuration(entry.minutes) + "</td><td>" + escapeHtml(entry.status) + "</td><td>" + Number(entry.points).toFixed(2) + "</td><td>" + escapeHtml(entry.note || "—") + "</td></tr>";
+            }).join("") || '<tr><td colspan="6">لا توجد جلسات مسجلة.</td></tr>';
+        }
+        function renderAll() {
+            if (!currentUser || document.getElementById("app-screen").style.display === "none") return;
+            renderRules(); renderAttendance(); renderRoster(); renderMessages(); renderAdmin();
+        }
+        function createMember() {
+            if (!requireLeadership()) return;
+            const username = document.getElementById("new-username").value.trim();
+            const password = document.getElementById("new-password").value;
+            if (!username || !password || state.users.some(function (user) { return user.username === username; })) { alert("أدخل اسم مستخدم وكلمة مرور، وتأكد أن اسم المستخدم غير مستخدم."); return; }
+            state.users.push({ username: username, password: password, rank: document.getElementById("new-rank").value, fivem: document.getElementById("new-fivem").value.trim(), discord: document.getElementById("new-discord").value.trim(), points: 0, minutes: 0, session: null });
+            ["new-username", "new-password", "new-fivem", "new-discord"].forEach(function (id) { document.getElementById(id).value = ""; });
+            saveState(); renderAll(); alert("تم إنشاء حساب العضو.");
+        }
+        function adjustPoints() {
+            if (!requireLeadership()) return;
+            const user = state.users.find(function (item) { return item.username === document.getElementById("points-member").value; });
+            const change = Number(document.getElementById("points-change").value);
+            const reason = document.getElementById("points-reason").value.trim();
+            if (!user || !Number.isFinite(change) || change === 0 || !reason) { alert("اختر عضواً وأدخل مقدار التعديل وسببه."); return; }
+            user.points = Math.max(0, user.points + change);
+            state.history.unshift({ username: user.username, mode: "إداري", minutes: 0, points: change, status: "تعديل إداري: " + reason, note: "" });
+            document.getElementById("points-change").value = ""; document.getElementById("points-reason").value = "";
+            saveState(); renderAll();
+        }
+        function saveRules() {
+            if (!requireLeadership()) return;
+            const rules = document.getElementById("rules-editor").value.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+            if (!rules.length) { alert("يجب أن تحتوي القوانين على بند واحد على الأقل."); return; }
+            state.rules = rules; saveState(); renderAll(); alert("تم حفظ القوانين.");
+        }
+        function saveRestartTimes() {
+            if (!requireLeadership()) return;
+            const values = document.getElementById("restart-times").value.split(",").map(function (value) { return value.trim(); }).filter(Boolean);
+            if (!values.every(function (value) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(value); })) { alert("استخدم صيغة 24 ساعة HH:MM، مثل 06:00, 18:30."); return; }
+            state.restartTimes = Array.from(new Set(values)); saveState(); renderAdmin();
+        }
+        function postAnnouncement() {
+            if (!requireLeadership()) return;
+            const text = document.getElementById("announcement-text").value.trim();
+            if (!text) return;
+            state.announcements.unshift({ text: text, by: currentUser.username, at: Date.now() });
+            document.getElementById("announcement-text").value = ""; saveState(); renderAll();
+        }
+        function sendMessage() {
+            const text = document.getElementById("chat-text").value.trim();
+            if (!text) return;
+            state.messages.push({ text: text, to: document.getElementById("chat-recipient").value || "all", by: currentUser.username, at: Date.now() });
+            document.getElementById("chat-text").value = ""; saveState(); renderMessages();
+        }
+    </script>
+
+    <script src="portal-api.js"></script>
+    <script>
+        "use strict";
+        const RANK_ORDER = ["زعيم", "نائب", "مشرف", "عضو", "مستجد"];
+        const appData = { profiles: [], presence: {}, settings: { rules: [], restart_times: [] }, announcements: [], messages: [], activity: [], session: null, emergency: null };
+        let currentUser = null;
+        let hasAcceptedRules = false;
+        let liveUpdates = null;
+        let tickerHandle = null;
+        const alarmHandles = { afk: null, emergency: null };
+        let lastEmergencyId = null;
+        let dismissedEmergencyId = null;
+        let refreshPromise = null;
+        let refreshQueued = false;
+        let lastRefreshAt = 0;
+
+        function escapeHtml(value) {
+            return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+            });
+        }
+        function showMessage(message) { window.alert(message); }
+        function isLeadership(user) {
+            return Boolean(user && (user.discord_manager || ["زعيم", "نائب", "مشرف"].indexOf(user.rank) !== -1));
+        }
+        function errorText(error) { return error && error.message ? error.message : "حدث خطأ غير متوقع."; }
+        function formatDuration(seconds) {
+            const total = Math.max(0, Math.floor(seconds));
+            const parts = [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60];
+            return parts.map(function (part) { return String(part).padStart(2, "0"); }).join(":");
+        }
+        function pointsText(points) { return Number(points || 0).toFixed(2); }
+        function getProfile(id) { return appData.profiles.find(function (profile) { return profile.id === id; }); }
+        function displayMemberName(profile) {
+            if (!profile) return "عضو";
+            if (typeof profile.nickname === "string" && profile.nickname.trim()) return profile.nickname.trim();
+            if (typeof profile.fivem_name === "string" && profile.fivem_name.trim()) return profile.fivem_name.trim();
+            return profile.username || "عضو";
+        }
+        function memberAvatarMarkup(profile, sizeClass) {
+            const size = sizeClass ? " " + sizeClass : "";
+            const name = displayMemberName(profile);
+            if (profile && profile.avatar_url) {
+                return '<img class="member-avatar' + size + '" src="' + escapeHtml(profile.avatar_url) +
+                    '" alt="صورة ' + escapeHtml(name) + '">';
+            }
+            return '<span class="member-avatar avatar-placeholder' + size + '" aria-hidden="true">' +
+                escapeHtml(name.trim().charAt(0) || "B") + "</span>";
+        }
+        function renderProfileCard() {
+            if (!currentUser) return;
+            document.getElementById("self-avatar").innerHTML = memberAvatarMarkup(currentUser, "avatar-large");
+            document.getElementById("profile-display-name").textContent = displayMemberName(currentUser);
+            const rank = document.getElementById("profile-display-rank");
+            rank.textContent = currentUser.discord_manager ? "منجر" : currentUser.rank;
+            rank.className = "badge " + (isLeadership(currentUser) ? "badge-admin" : "badge-member");
+            document.getElementById("avatar-status").textContent = currentUser.avatar_url
+                ? "صورتك الشخصية محفوظة."
+                : "لا توجد صورة مضافة.";
+        }
+
+        function loginWithDiscord() { window.location.href = "/api/auth/discord"; }
+
+        function showLoginScreen(message) {
+            stopRealtime();
+            if (tickerHandle) clearInterval(tickerHandle);
+            tickerHandle = null;
+            stopAlarm();
+            currentUser = null;
+            hasAcceptedRules = false;
+            document.getElementById("app-screen").style.display = "none";
+            document.getElementById("rules-gate").style.display = "none";
+            document.getElementById("login-screen").style.display = "grid";
+            const errorBox = document.getElementById("login-error");
+            errorBox.textContent = message || "";
+            errorBox.hidden = !message;
+        }
+
+        async function acceptRules() {
+            if (!currentUser) return;
+            hasAcceptedRules = true;
+            document.getElementById("rules-gate").style.display = "none";
+            document.getElementById("app-screen").style.display = "block";
+            document.getElementById("welcome-user").textContent = displayMemberName(currentUser);
+            const leader = isLeadership(currentUser);
+            const badge = document.getElementById("user-badge");
+            badge.textContent = currentUser.discord_manager ? "منجر" : currentUser.rank;
+            badge.className = "badge " + (leader ? "badge-admin" : "badge-member");
+            document.getElementById("admin-tab-button").hidden = !leader;
+            document.getElementById("accounts-manager-link").hidden = !leader;
+            document.getElementById("announcement-form").hidden = !leader;
+            document.getElementById("emergency-tab-card").hidden = !leader;
+            showTab("attendance", document.querySelector('[data-tab="attendance"]'));
+            renderAll();
+            subscribeRealtime();
+            startTicker();
+        }
+
+        async function logout() {
+            try { await portalLogout(); }
+            catch (error) { showMessage("تعذر تسجيل الخروج: " + errorText(error)); return; }
+            showLoginScreen();
+        }
+
+        // Callers that arrive during a refresh wait for one more, so they always see their own change.
+        function refreshPortalData() {
+            if (refreshPromise) refreshQueued = true;
+            else refreshPromise = loadPortalData().finally(function () { refreshPromise = null; });
+            return refreshPromise;
+        }
+        async function loadPortalData() {
+            try {
+                do {
+                    refreshQueued = false;
+                    applyPortalData(await portalRequest("/api/portal"));
+                } while (refreshQueued && currentUser);
+            } catch (error) {
+                if (error.status === 401 && currentUser) { showLoginScreen(errorText(error)); return; }
+                throw error;
+            }
+        }
+        function applyPortalData(data) {
+            appData.profiles = data.profiles;
+            appData.presence = data.profiles.reduce(function (map, row) { map[row.id] = row.is_online; return map; }, {});
+            appData.settings = data.settings;
+            appData.announcements = data.announcements;
+            appData.messages = data.messages;
+            appData.activity = data.activity;
+            appData.session = data.session;
+            appData.emergency = data.emergency;
+            currentUser = getProfile(data.me);
+            lastRefreshAt = Date.now();
+            document.getElementById("sync-warning").hidden = true;
+            renderAll();
+        }
+
+        function subscribeRealtime() {
+            stopRealtime();
+            liveUpdates = new EventSource("/api/events");
+            liveUpdates.onmessage = function () { refreshPortalData().catch(showRealtimeError); };
+        }
+        function stopRealtime() {
+            if (liveUpdates) liveUpdates.close();
+            liveUpdates = null;
+        }
+        function showRealtimeError(error) {
+            console.error("Live update error:", error);
+            const warning = document.getElementById("sync-warning");
+            warning.textContent = "تعذر تحديث البيانات: " + errorText(error);
+            warning.hidden = false;
+        }
+
+        function showTab(name, button) {
+            if (name === "admin" && !isLeadership(currentUser)) return;
+            document.querySelectorAll(".tab-content").forEach(function (section) { section.classList.remove("active"); });
+            document.querySelectorAll(".tab-btn").forEach(function (tab) { tab.classList.remove("active"); });
+            const target = document.getElementById("tab-" + name);
+            if (!target) return;
+            target.classList.add("active");
+            if (button) button.classList.add("active");
+            renderAll();
+        }
+
+        function renderRules() {
+            const rules = (appData.settings.rules || []).map(function (rule) { return "<li>" + escapeHtml(rule) + "</li>"; }).join("");
+            document.getElementById("gate-rules").innerHTML = "<ol>" + rules + "</ol>";
+            document.getElementById("rules-content").innerHTML = rules ? "<ol>" + rules + "</ol>" : '<p class="empty-state">لا توجد قوانين مضبوطة بعد.</p>';
+        }
+
+        async function checkIn() {
+            const mode = document.getElementById("session-mode").value;
+            const expected = mode === "normal" ? Number(document.getElementById("expected-hours").value) : null;
+            const result = await portalAction("check_in", { p_mode: mode, p_expected_hours: expected });
+            if (result.error) { showMessage("تعذر تسجيل الحضور: " + errorText(result.error)); return; }
+            await refreshPortalData();
+        }
+
+        async function checkOut() {
+            const note = document.getElementById("scenario-note").value.trim();
+            if (appData.session && appData.session.mode === "scenario" && !note) {
+                showMessage("اكتب تفاصيل السيناريو واسم القائد المسؤول قبل تسجيل الخروج.");
+                return;
+            }
+            const result = await portalAction("check_out", { p_scenario_note: note });
+            if (result.error) { showMessage("تعذر تسجيل الخروج: " + errorText(result.error)); return; }
+            stopAlarm("afk");
+            await refreshPortalData();
+            showMessage(result.data.status === "checked_out"
+                ? "انتهت الجلسة. أضيفت " + pointsText(result.data.points) + " نقطة."
+                : "انتهت المهلة قبل تسجيل الخروج؛ أُغلقت الجلسة دون نقاط.");
+        }
+
+        function toggleDuration() {
+            document.getElementById("duration-group").hidden = document.getElementById("session-mode").value === "scenario";
+        }
+
+        function startTicker() {
+            if (tickerHandle) clearInterval(tickerHandle);
+            tickerHandle = setInterval(function () {
+                renderAttendance();
+                updateAfkChallenge();
+                if (Date.now() - lastRefreshAt > 30000) refreshPortalData().catch(showRealtimeError);
+            }, 1000);
+        }
+
+        function renderAttendance() {
+            if (!currentUser) return;
+            const session = appData.session;
+            document.getElementById("start-session").hidden = Boolean(session);
+            document.getElementById("active-session").hidden = !session;
+            document.getElementById("attendance-status").textContent = session ? "أنت مسجل حضورياً الآن." : "لا توجد جلسة نشطة. سجّل دخولك عند دخول السيرفر.";
+            document.getElementById("my-points").textContent = pointsText(currentUser.points);
+            document.getElementById("my-hours").textContent = (Number(currentUser.total_minutes || 0) / 60).toFixed(2);
+            document.getElementById("my-strikes").textContent = Number(currentUser.strikes || 0) + "/3";
+            if (session) {
+                const started = new Date(session.started_at).getTime();
+                const deadline = new Date(session.deadline).getTime();
+                document.getElementById("session-description").textContent = session.mode === "normal"
+                    ? "وضع عادي: مدة متوقعة " + session.expected_hours + " ساعة + ساعة احتياطية."
+                    : "وضع سيناريو: الحد الأقصى للجلسة 6 ساعات.";
+                document.getElementById("timer").textContent = formatDuration((Date.now() - started) / 1000);
+                document.getElementById("session-deadline").textContent = "الوقت المتبقي: " + formatDuration((deadline - Date.now()) / 1000);
+                document.getElementById("scenario-note-group").hidden = session.mode !== "scenario";
+            }
+            const history = appData.activity.filter(function (entry) {
+                return entry.user_id === currentUser.id && entry.event_type === "check_out";
+            }).slice(0, 5);
+            document.getElementById("my-history").innerHTML = history.length ? history.map(function (entry) {
+                const details = entry.details || {};
+                const note = details.scenario_note ? " — " + escapeHtml(details.scenario_note) : "";
+                return '<div class="history-item">' + escapeHtml(entry.reason) + " — " + formatDuration(Number(details.minutes || 0) * 60) +
+                    " — " + pointsText(details.points) + " نقطة" + note + "</div>";
+            }).join("") : '<p class="empty-state">لا توجد جلسات مسجلة بعد.</p>';
+        }
+
+        function renderTopThree() {
+            const leaders = appData.profiles.slice().sort(function (a, b) {
+                return Number(b.points) - Number(a.points) || Number(b.total_minutes) - Number(a.total_minutes);
+            }).slice(0, 3);
+            document.getElementById("top-three").innerHTML = leaders.map(function (profile) {
+                return "<li><strong>" + escapeHtml(displayMemberName(profile)) + "</strong> — " + pointsText(profile.points) +
+                    " نقطة / " + (Number(profile.total_minutes) / 60).toFixed(2) + " ساعة</li>";
+            }).join("") || '<li class="empty-state">لا يوجد أعضاء بعد.</li>';
+        }
+
+        function renderRoster() {
+            const profiles = appData.profiles.slice().sort(function (a, b) {
+                return RANK_ORDER.indexOf(a.rank) - RANK_ORDER.indexOf(b.rank) || a.username.localeCompare(b.username);
+            });
+            document.getElementById("roster-body").innerHTML = profiles.map(function (profile) {
+                const online = Boolean(appData.presence[profile.id]);
+                return "<tr><td><span class='" + (online ? "online-dot" : "offline-dot") + "'></span>" + (online ? "داخل السيرفر الآن" : "غير متصل") +
+                    "</td><td><div class=\"member-name-cell\">" + memberAvatarMarkup(profile, "avatar-small") + "<span>" +
+                    escapeHtml(displayMemberName(profile)) + "</span></div></td><td>" + escapeHtml(profile.rank) + "</td><td>" +
+                    escapeHtml(profile.fivem_name || "—") + "</td><td>" + escapeHtml(profile.discord_name || "—") + "</td><td>" +
+                    pointsText(profile.points) + "</td><td>" + (Number(profile.total_minutes) / 60).toFixed(2) +
+                    '</td><td><span class="strike-count">' + Number(profile.strikes || 0) + "/3</span></td></tr>";
+            }).join("") || '<tr><td colspan="8">لا يوجد أعضاء.</td></tr>';
+        }
+
+        function renderMessages() {
+            const announcements = appData.announcements;
+            document.getElementById("announcements").innerHTML = announcements.length ? announcements.map(function (item) {
+                const author = getProfile(item.author_id);
+                return '<div class="announcement-item">' + escapeHtml(item.body) + '<div class="announcement-meta">' +
+                    escapeHtml(author ? displayMemberName(author) : "الإدارة") + " — " + new Date(item.created_at).toLocaleString("ar") + "</div></div>";
+            }).join("") : '<p class="empty-state">لا توجد إعلانات حالياً.</p>';
+
+            const recipient = document.getElementById("chat-recipient");
+            const selected = recipient.value;
+            recipient.innerHTML = '<option value="all">جميع الأعضاء</option>' + appData.profiles.filter(function (profile) {
+                return profile.id !== currentUser.id;
+            }).map(function (profile) {
+                return '<option value="' + escapeHtml(profile.id) + '">' + escapeHtml(displayMemberName(profile)) + "</option>";
+            }).join("");
+            if (selected !== "all" && appData.profiles.some(function (profile) { return profile.id === selected; })) recipient.value = selected;
+
+            const messages = appData.messages.filter(function (item) {
+                return item.recipient_id === null || item.sender_id === currentUser.id || item.recipient_id === currentUser.id;
+            });
+            document.getElementById("chat-box").innerHTML = messages.map(function (item) {
+                const sender = getProfile(item.sender_id);
+                const target = item.recipient_id ? getProfile(item.recipient_id) : null;
+                const label = target ? " إلى " + escapeHtml(displayMemberName(target)) : " إلى الجميع";
+                return '<div class="msg msg-received"><div class="msg-sender">' + escapeHtml(displayMemberName(sender)) +
+                    label + " — " + new Date(item.created_at).toLocaleTimeString("ar") + "</div>" + escapeHtml(item.body) + "</div>";
+            }).join("") || '<p class="empty-state">لا توجد رسائل بعد.</p>';
+            const chat = document.getElementById("chat-box");
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function renderAdmin() {
+            if (!isLeadership(currentUser)) return;
+            const pointsSelect = document.getElementById("points-member");
+            const editSelect = document.getElementById("edit-member");
+            const previousPoints = pointsSelect.value;
+            const previousEdit = editSelect.value;
+            const options = appData.profiles.map(function (profile) {
+                const memberName = displayMemberName(profile);
+                return '<option value="' + escapeHtml(profile.id) + '">' + escapeHtml(memberName) + "</option>";
+            }).join("");
+            pointsSelect.innerHTML = options;
+            editSelect.innerHTML = options;
+            if (appData.profiles.some(function (profile) { return profile.id === previousPoints; })) pointsSelect.value = previousPoints;
+            if (appData.profiles.some(function (profile) { return profile.id === previousEdit; })) editSelect.value = previousEdit;
+            const selected = getProfile(editSelect.value);
+            if (selected && !["edit-rank", "edit-nickname", "edit-fivem", "edit-discord", "edit-discord-user-id"].some(function (id) { return document.activeElement === document.getElementById(id); })) {
+                document.getElementById("edit-rank").value = selected.rank;
+                document.getElementById("edit-nickname").value = selected.nickname || "";
+                document.getElementById("edit-fivem").value = selected.fivem_name || "";
+                document.getElementById("edit-discord").value = selected.discord_name || "";
+                document.getElementById("edit-discord-user-id").value = selected.discord_user_id || "";
+            }
+            const rulesEditor = document.getElementById("rules-editor");
+            if (document.activeElement !== rulesEditor) rulesEditor.value = (appData.settings.rules || []).join("\n");
+            const restartInput = document.getElementById("restart-times");
+            if (document.activeElement !== restartInput) restartInput.value = (appData.settings.restart_times || []).join(", ");
+            document.getElementById("restart-info").textContent = appData.settings.restart_times && appData.settings.restart_times.length
+                ? "أوقات النظام (حسب وقت الجهاز الذي يشغّل الموقع): " + appData.settings.restart_times.join("، ")
+                : "لم يتم تحديد أوقات ريستارت.";
+            document.getElementById("audit-body").innerHTML = appData.activity.map(function (entry) {
+                const member = getProfile(entry.user_id);
+                const details = entry.details || {};
+                const duration = details.minutes ? formatDuration(Number(details.minutes) * 60) : "—";
+                const points = details.points !== undefined ? pointsText(details.points) : "—";
+                const note = details.scenario_note ? " — " + escapeHtml(details.scenario_note) : "";
+                return "<tr><td>" + escapeHtml(displayMemberName(member)) + "</td><td>" + escapeHtml(entry.event_type) +
+                    "</td><td>" + duration + "</td><td>" + escapeHtml(entry.reason || "—") + "</td><td>" + points +
+                    "</td><td>" + escapeHtml(note || "—") + "</td></tr>";
+            }).join("") || '<tr><td colspan="6">لا توجد سجلات.</td></tr>';
+        }
+
+        function renderEmergency() {
+            const alertItem = appData.emergency;
+            const banner = document.getElementById("emergency-banner");
+            if (!alertItem || alertItem.id === dismissedEmergencyId) {
+                banner.hidden = true;
+                stopAlarm("emergency");
+                return;
+            }
+            document.getElementById("emergency-message").textContent = alertItem.body;
+            banner.hidden = false;
+            if (alertItem.id !== lastEmergencyId) {
+                lastEmergencyId = alertItem.id;
+                startAlarm("emergency");
+            }
+        }
+        function dismissEmergency() {
+            dismissedEmergencyId = appData.emergency ? appData.emergency.id : null;
+            document.getElementById("emergency-banner").hidden = true;
+            stopAlarm("emergency");
+        }
+
+        function renderAll() {
+            if (!currentUser || !hasAcceptedRules) return;
+            const leader = isLeadership(currentUser);
+            const badge = document.getElementById("user-badge");
+            badge.textContent = currentUser.discord_manager ? "منجر" : currentUser.rank;
+            badge.className = "badge " + (leader ? "badge-admin" : "badge-member");
+            document.getElementById("admin-tab-button").hidden = !leader;
+            document.getElementById("accounts-manager-link").hidden = !leader;
+            document.getElementById("announcement-form").hidden = !leader;
+            document.getElementById("emergency-tab-card").hidden = !leader;
+            renderProfileCard();
+            renderRules();
+            renderAttendance();
+            renderTopThree();
+            renderRoster();
+            renderMessages();
+            renderAdmin();
+            renderEmergency();
+            updateAfkChallenge();
+        }
+
+        async function uploadMemberAvatar(file) {
+            if (!file) return;
+            const status = document.getElementById("avatar-status");
+            const button = document.getElementById("avatar-upload-button");
+            const fileInput = document.getElementById("avatar-file");
+            if (!currentUser) {
+                status.textContent = "سجّل الدخول قبل رفع الصورة.";
+                return;
+            }
+            if (["image/jpeg", "image/png", "image/webp"].indexOf(file.type) === -1) {
+                status.textContent = "اختر صورة بصيغة JPG أو PNG أو WebP.";
+                fileInput.value = "";
+                return;
+            }
+            if (!file.size || file.size > 2 * 1024 * 1024) {
+                status.textContent = "حجم الصورة يجب ألا يتجاوز 2 MB.";
+                fileInput.value = "";
+                return;
+            }
+
+            button.disabled = true;
+            status.textContent = "جارٍ رفع الصورة...";
+            let uploadSaved = false;
+            try {
+                await portalRequest("/api/avatar", { method: "POST", body: file });
+                uploadSaved = true;
+                await refreshPortalData();
+                status.textContent = "تم تحديث صورتك الشخصية.";
+            } catch (error) {
+                console.error("Could not upload member avatar", error);
+                status.textContent = uploadSaved
+                    ? "تم حفظ الصورة، لكن تعذر تحديث العرض: " + errorText(error)
+                    : "تعذر رفع الصورة: " + errorText(error);
+            } finally {
+                button.disabled = false;
+                fileInput.value = "";
+            }
+        }
+
+        function updateAfkChallenge() {
+            const modal = document.getElementById("afk-modal");
+            const session = appData.session;
+            const active = Boolean(session && session.afk_deadline && !session.afk_verified_at);
+            modal.hidden = !active;
+            if (!active) {
+                stopAlarm("afk");
+                return;
+            }
+            const remaining = Math.max(0, new Date(session.afk_deadline).getTime() - Date.now());
+            document.getElementById("afk-countdown").textContent = "الوقت المتبقي: " + formatDuration(remaining / 1000);
+            const input = document.getElementById("afk-input");
+            if (document.activeElement !== input) input.focus();
+            if (!alarmHandles.afk) startAlarm("afk");
+        }
+        async function confirmAFK() {
+            const phrase = document.getElementById("afk-input").value;
+            const result = await portalAction("confirm_afk", { p_phrase: phrase });
+            if (result.error) {
+                showMessage("تعذر تأكيد التواجد: " + errorText(result.error));
+                return;
+            }
+            document.getElementById("afk-input").value = "";
+            stopAlarm("afk");
+            await refreshPortalData();
+        }
+        function startAlarm(kind) {
+            if (alarmHandles[kind]) return;
+            function beep() {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const context = new AudioContext();
+                const oscillator = context.createOscillator();
+                const gain = context.createGain();
+                oscillator.type = "square";
+                oscillator.frequency.value = 880;
+                gain.gain.value = 0.06;
+                oscillator.connect(gain);
+                gain.connect(context.destination);
+                oscillator.start();
+                setTimeout(function () { oscillator.stop(); context.close(); }, 280);
+            }
+            beep();
+            alarmHandles[kind] = setInterval(beep, 2500);
+        }
+        function stopAlarm(kind) {
+            const kinds = kind ? [kind] : ["afk", "emergency"];
+            kinds.forEach(function (item) {
+                if (alarmHandles[item]) clearInterval(alarmHandles[item]);
+                alarmHandles[item] = null;
+            });
+        }
+
+        async function createMember() {
+            const body = {
+                username: document.getElementById("new-username").value.trim().toLowerCase(),
+                nickname: document.getElementById("new-nickname").value.trim(),
+                discord_user_id: document.getElementById("new-discord-user-id").value.trim(),
+                rank: document.getElementById("new-rank").value,
+                fivem_name: document.getElementById("new-fivem").value.trim(),
+                discord_name: document.getElementById("new-discord").value.trim()
+            };
+            const result = await portalAction("create_member", body);
+            if (result.error) { showMessage("تعذر إنشاء الحساب: " + errorText(result.error)); return; }
+            ["new-username", "new-nickname", "new-discord-user-id", "new-fivem", "new-discord"].forEach(function (id) { document.getElementById(id).value = ""; });
+            await refreshPortalData();
+            showMessage("تم إنشاء حساب " + body.username + ".");
+        }
+
+        async function updateMember() {
+            const userId = document.getElementById("edit-member").value;
+            const discordUserId = document.getElementById("edit-discord-user-id").value.trim();
+            if (discordUserId && !/^\d{17,20}$/.test(discordUserId)) {
+                showMessage("أدخل معرّف Discord صالحًا من 17 إلى 20 رقمًا، أو اترك الحقل فارغًا.");
+                return;
+            }
+            const result = await portalAction("admin_update_member", {
+                p_user_id: userId,
+                p_rank: document.getElementById("edit-rank").value,
+                p_nickname: document.getElementById("edit-nickname").value.trim(),
+                p_fivem_name: document.getElementById("edit-fivem").value.trim(),
+                p_discord_name: document.getElementById("edit-discord").value.trim(),
+                p_discord_user_id: discordUserId || null
+            });
+            if (result.error) { showMessage("تعذر تعديل الملف: " + errorText(result.error)); return; }
+            await refreshPortalData();
+            if (currentUser && currentUser.id === userId) {
+                currentUser = getProfile(userId);
+                document.getElementById("welcome-user").textContent = displayMemberName(currentUser);
+            }
+            showMessage("تم تحديث ملف العضو.");
+        }
+
+        function loadMemberEditor() {
+            const profile = getProfile(document.getElementById("edit-member").value);
+            if (!profile) return;
+            document.getElementById("edit-rank").value = profile.rank;
+            document.getElementById("edit-nickname").value = profile.nickname || "";
+            document.getElementById("edit-fivem").value = profile.fivem_name || "";
+            document.getElementById("edit-discord").value = profile.discord_name || "";
+            document.getElementById("edit-discord-user-id").value = profile.discord_user_id || "";
+        }
+
+        async function adjustPoints() {
+            const points = Number(document.getElementById("points-change").value || 0);
+            const minutes = Number(document.getElementById("minutes-change").value || 0);
+            const strikes = Number(document.getElementById("strikes-change").value || 0);
+            const reason = document.getElementById("points-reason").value.trim();
+            const discordUserId = document.getElementById("points-discord-id").value.trim();
+            if (![points, minutes, strikes].every(Number.isFinite) || !Number.isInteger(minutes) || !Number.isInteger(strikes) ||
+                (points === 0 && minutes === 0 && strikes === 0) || !reason || reason.length > 500) {
+                showMessage("أدخل تعديلاً صالحاً وسبباً من 1 إلى 500 حرف. الوقت والإنذارات يجب أن يكونا أعداداً صحيحة.");
+                return;
+            }
+            if (discordUserId && !/^\d{17,20}$/.test(discordUserId)) {
+                showMessage("أدخل معرّف Discord صحيحاً من 17 إلى 20 رقماً، أو اترك الحقل فارغاً.");
+                return;
+            }
+            const result = await portalAction("points_adjustment", {
+                userId: document.getElementById("points-member").value,
+                pointsDelta: points,
+                minutesDelta: minutes,
+                strikesDelta: strikes,
+                reason: reason,
+                discordUserId: discordUserId
+            });
+            if (result.error) { showMessage("تعذر حفظ التعديل: " + errorText(result.error)); return; }
+            if (!result.data || result.data.adjusted !== true) {
+                showMessage("تعذر تأكيد حفظ التعديل. تحقّق من سجل النشاط قبل إعادة المحاولة.");
+                return;
+            }
+            document.getElementById("points-change").value = "0";
+            document.getElementById("minutes-change").value = "0";
+            document.getElementById("strikes-change").value = "0";
+            document.getElementById("points-reason").value = "";
+            document.getElementById("points-discord-id").value = "";
+            await refreshPortalData();
+            if (result.data.webhookSent === false) {
+                showMessage("تم حفظ التعديل، لكن تعذر إرسال السجل إلى روم Discord. " + result.data.warning);
+                return;
+            }
+            if (result.data.mentionSent === false) {
+                showMessage("تم حفظ التعديل وإرسال السجل، لكن تعذر إرسال المنشن. " + result.data.warning);
+                return;
+            }
+            const mentions = [];
+            if (discordUserId) mentions.push("منشن العضو");
+            if (strikes === 1 || strikes === 2 || strikes === 3) mentions.push("منشن رتبة التحذير " + strikes);
+            showMessage("تم حفظ التعديل وإرسال السجل إلى روم Discord." +
+                (mentions.length ? " يتضمن " + mentions.join(" و ") + "." : ""));
+        }
+
+        async function savePortalSettings(rules, restartTimes) {
+            const result = await portalAction("admin_update_settings", { p_rules: rules, p_restart_times: restartTimes });
+            if (result.error) { showMessage("تعذر حفظ الإعدادات: " + errorText(result.error)); return false; }
+            await refreshPortalData();
+            return true;
+        }
+        async function saveRules() {
+            const rules = document.getElementById("rules-editor").value.split(/\r?\n/).map(function (item) { return item.trim(); }).filter(Boolean);
+            if (!rules.length) { showMessage("أضف بنداً واحداً على الأقل للقوانين."); return; }
+            if (await savePortalSettings(rules, appData.settings.restart_times || [])) showMessage("تم حفظ القوانين.");
+        }
+        async function saveRestartTimes() {
+            const restartTimes = document.getElementById("restart-times").value.split(",").map(function (item) { return item.trim(); }).filter(Boolean);
+            if (!restartTimes.every(function (item) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(item); })) {
+                showMessage("استخدم صيغة 24 ساعة HH:MM، مثل 06:00, 18:30.");
+                return;
+            }
+            if (await savePortalSettings(appData.settings.rules || [], Array.from(new Set(restartTimes)))) showMessage("تم حفظ أوقات الريستارت.");
+        }
+
+        async function postAnnouncement() {
+            const body = document.getElementById("announcement-text").value.trim();
+            if (!body) return;
+            const result = await portalAction("admin_post_announcement", { p_body: body });
+            if (result.error) { showMessage("تعذر نشر الإعلان: " + errorText(result.error)); return; }
+            document.getElementById("announcement-text").value = "";
+            await refreshPortalData();
+        }
+
+        async function sendMessage() {
+            const body = document.getElementById("chat-text").value.trim();
+            if (!body) return;
+            const recipientValue = document.getElementById("chat-recipient").value;
+            const result = await portalAction("send_message", { p_recipient_id: recipientValue === "all" ? null : recipientValue, p_body: body });
+            if (result.error) { showMessage("تعذر إرسال الرسالة: " + errorText(result.error)); return; }
+            document.getElementById("chat-text").value = "";
+            await refreshPortalData();
+        }
+
+        async function sendEmergencyAlert() {
+            const message = document.getElementById("emergency-text").value.trim();
+            if (!message) { showMessage("اكتب نص الاستدعاء أولاً."); return; }
+            const result = await portalAction("emergency", { message: message });
+            if (result.error) {
+                showMessage("تعذر إرسال التنبيه: " + errorText(result.error));
+                await refreshPortalData();
+                return;
+            }
+            document.getElementById("emergency-text").value = "";
+            await refreshPortalData();
+            showMessage(result.data.warning
+                ? "ظهر الاستدعاء في البوابة، لكنه لم يصل إلى Discord. " + result.data.warning
+                : "تم إرسال الاستدعاء إلى البوابة وDiscord.");
+        }
+
+        function initializeAfkInput() {
+            const input = document.getElementById("afk-input");
+            ["paste", "drop"].forEach(function (eventName) {
+                input.addEventListener(eventName, function (event) { event.preventDefault(); });
+            });
+            input.addEventListener("beforeinput", function (event) {
+                if (event.inputType === "insertFromPaste" || event.inputType === "insertFromDrop") event.preventDefault();
+            });
+        }
+
+        async function initializePortal() {
+            initializeAfkInput();
+            const loginError = readLoginError();
+            if (loginError) showLoginScreen(loginError);
+            try {
+                await refreshPortalData();
+            } catch (error) {
+                if (error.code !== "login_required") showLoginScreen(errorText(error));
+                return;
+            }
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("rules-gate").style.display = "flex";
+            renderRules();
+        }
+
+        initializePortal().catch(function (error) {
+            console.error("Portal initialization failed:", error);
+            const status = document.getElementById("backend-status");
+            status.textContent = "تعذر تهيئة البوابة: " + errorText(error);
+        });
+        window.addEventListener("unhandledrejection", function (event) {
+            console.error("Unhandled portal operation failed:", event.reason);
+            showMessage("تعذر إكمال العملية: " + errorText(event.reason));
+        });
+    </script>
+</body>
+</html>
